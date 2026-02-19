@@ -1,0 +1,123 @@
+═══════════════════════════════════════════════════════════════════
+             📦 INSTRUÇÕES DE ENTREGA
+             VAST Challenge 2025 - Mini-Challenge 2
+═══════════════════════════════════════════════════════════════════
+
+
+✅ STATUS: PRONTO PARA ENTREGAR!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+
+OPÇÃO 1 - MINIMALISTA (RECOMENDADA):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   📄 INDEX.html   (abrir no navegador – página com links para tudo)
+
+Vantagens:
+  ✓ Um único ponto de entrada
+  ✓ Links para todas as 8 questões (HTML interativos)
+  ✓ Funciona offline
+  ✓ Fácil de avaliar
+
+
+OPÇÃO 2 - COMPLETA (IMPRESSIONANTE):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Envie:
+
+1. INDEX.html                    (página principal – ABRA ESTE PRIMEIRO)
+
+2. visualizacoes_finais/         (11 arquivos HTML interativos)
+   ├── network_graph_trout.html
+   ├── network_graph_filah.html
+   ├── network_graph_journalist.html
+   ├── q2_heatmap_atividades.html
+   ├── q3_scatter_plot_comparativo.html
+   ├── q4_interface_selecao_pessoa.html
+   ├── q5_estudo_caso_teddy.html
+   ├── q6_evidencias_faltantes_trout.html
+   ├── q7_impacto_vies_filah.html
+   ├── q8_ilustracao_vies_filah.html
+   └── conexao_pessoa_viagem_reuniao.html
+
+3. visualizacoes_geograficas/    (3 mapas HTML)
+   ├── mapa_lugares_visitados.html
+   ├── heatmap_viagens.html
+   └── analise_vies_geografico.html
+
+4. visualizacoes/                (6 PNG para relatórios)
+   ├── q1_vies_datasets.png
+   ├── q2_cootefoo_overall.png
+   ├── q3_comparacao_conclusoes.png
+   ├── q4_analise_por_pessoa.png
+   ├── q5_q6_estudo_caso_teddy.png
+   └── q7_q8_vies_filah.png
+
+5. MC2_release/cootefoo_analysis.db
+6. RESPOSTAS_COMPLETAS.md
+7. MC2_release/VAST Challenge 2025 C2 Answer Sheet.htm (preenchido)
+
+
+OPÇÃO 3 - TUDO (REPOSITÓRIO):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+   zip -r MC2_Rita_Cassia.zip visualizacao_info/
+
+   Exclua venv/ do ZIP antes de enviar!
+
+
+CHECKLIST ANTES DE ENTREGAR:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+□ Abra INDEX.html no navegador
+□ Clique em cada link – verifique se os gráficos carregam
+□ Teste o dropdown em q4_interface_selecao_pessoa.html
+□ Teste o dropdown em conexao_pessoa_viagem_reuniao.html
+□ Verifique se os network graphs (PyVis) funcionam
+□ Confira se o Answer Sheet está preenchido
+□ Não inclua venv/ ou __pycache__/
+
+
+O QUE NÃO ENVIAR:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ venv/ (ambiente virtual – muito grande)
+❌ __pycache__/
+❌ .DS_Store
+
+
+FORMATO RECOMENDADO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+MC2_Rita_Cassia/
+├── INDEX.html                      ⭐ Abrir primeiro!
+├── visualizacoes_finais/           (11 HTML)
+├── visualizacoes_geograficas/      (3 mapas)
+├── visualizacoes/                  (6 PNG)
+├── MC2_release/
+│   ├── cootefoo_analysis.db
+│   ├── TROUT.json, FILAH.json, journalist.json
+│   └── VAST Challenge 2025 C2 Answer Sheet.htm
+├── RESPOSTAS_COMPLETAS.md
+└── README.txt (opcional)
+
+
+TESTE FINAL (FAÇA ANTES DE ENVIAR):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Dê duplo clique em INDEX.html
+2. Verifique se abre no navegador
+3. Clique em cada botão/link – todas as visualizações devem carregar
+4. Teste dropdown em q4 (seleção de pessoa)
+5. Teste dropdown em conexao_pessoa_viagem_reuniao (seleção de pessoa)
+
+Se tudo funcionar → PODE ENVIAR! ✅
+
+
+═══════════════════════════════════════════════════════════════════
+
+Autor: Rita de Cassia
+Data: 18 de fevereiro de 2026
+Status: ✨ PRONTO PARA ENTREGAR! ✨
+
+═══════════════════════════════════════════════════════════════════

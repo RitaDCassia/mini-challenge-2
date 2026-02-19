@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.1.0"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "hconcat": [{"mark": {"type": "bar"}, "encoding": {"color": {"field": "dataset", "type": "nominal"}, "x": {"field": "dataset", "type": "nominal"}, "y": {"field": "total", "type": "quantitative"}}, "height": 220, "title": "Cobertura", "width": 220}, {"mark": {"type": "bar"}, "encoding": {"color": {"field": "dataset", "type": "nominal"}, "x": {"field": "dataset", "type": "nominal"}, "y": {"field": "sent_medio", "scale": {"domain": [-1, 1]}, "type": "quantitative"}}, "height": 220, "title": "Sentimento m\u00e9dio", "width": 220}], "data": {"name": "data-9f8dd83e07e45ade7a939e61502dcca7"}, "title": "Q8: Vi\u00e9s FILAH vs dataset completo", "$schema": "https://vega.github.io/schema/vega-lite/v6.1.0.json", "datasets": {"data-9f8dd83e07e45ade7a939e61502dcca7": [{"dataset": "FILAH", "total": 218, "sent_medio": 0.4288990825688073}, {"dataset": "JOURNALIST", "total": 398, "sent_medio": 0.5552763819095478}, {"dataset": "TROUT", "total": 164, "sent_medio": 0.39999999999999997}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

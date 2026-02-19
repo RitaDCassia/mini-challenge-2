@@ -1,0 +1,87 @@
+═══════════════════════════════════════════════════════════════════
+                    🎯 COMECE AQUI!
+                    
+              VAST Challenge 2025 - MC2
+              Rita de Cassia - 2026
+═══════════════════════════════════════════════════════════════════
+
+
+🎉 TUDO PRONTO! CLIQUE NESTES ARQUIVOS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. ⭐ DASHBOARD_COMPLETO_ALTAIR.html
+   → Todas as 8 questões em Altair
+   → Dropdown interativo (Questão 4)
+   → PRINCIPAL para entrega!
+
+2. 🗺️ visualizacoes_geograficas/mapa_lugares_visitados.html
+   → Mapa com 248 lugares
+   → Botões de filtro por dataset
+   → Muito legal! ⭐
+
+3. 📊 visualizacoes/
+   → 6 imagens PNG (300 DPI)
+   → Para inserir em Word/PowerPoint
+
+
+O QUE ESTÁ PRONTO:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✅ 8 questões respondidas (100%)
+✅ Dashboard Altair interativo
+✅ 3 mapas geográficos
+✅ 6 gráficos PNG
+✅ Banco SQLite (1.6 MB)
+✅ 2.637 pontos do mapa de Oceanus
+
+
+BANCO DE DADOS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+MC2_release/cootefoo_analysis.db (1.6 MB)
+
+Contém:
+  • 3 datasets completos
+  • 1.300 nós
+  • 3.579 links
+  • 2.637 pontos geográficos ⭐
+  • 17 pessoas identificadas
+
+
+PESSOAS NO BANCO (onde estão):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Tabela: links
+Coluna: target
+Filtro: role = 'participant'
+
+Top 6:
+  1. Simone Kat (90 menções)
+  2. Tante Titan (54 menções)
+  3. Teddy Goldstein (44 menções)
+  4. Carol Limpet (42 menções)
+  5. Ed Helpsford (40 menções)
+  6. Seal (36 menções)
+
+
+COMANDO PYTHON (use python3, NÃO python):
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+python3 09_listar_pessoas.py    ← Ver todas as pessoas
+python3 10_visualizacao_geografica.py ← Re-gerar mapas
+
+
+✨ ESTÁ 100% PRONTO PARA ENTREGAR! ✨
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+PARA ENTREGAR:
+  1. DASHBOARD_COMPLETO_ALTAIR.html (arquivo único)
+  
+OU (completo):
+  1. DASHBOARD_COMPLETO_ALTAIR.html
+  2. visualizacoes_geograficas/*.html (mapas)
+  3. visualizacoes/*.png (imagens backup)
+  4. MC2_release/cootefoo_analysis.db (banco)
+
+
+═══════════════════════════════════════════════════════════════════

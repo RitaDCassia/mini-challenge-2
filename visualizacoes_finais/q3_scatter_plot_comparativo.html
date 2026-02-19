@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.1.0"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "hconcat": [{"data": {"name": "data-a66d32dab0c60bf4dea9a3bf513760a2"}, "mark": {"type": "arc", "innerRadius": 0, "outerRadius": 120, "stroke": "white", "strokeWidth": 1}, "encoding": {"color": {"field": "dataset", "scale": {"domain": ["TROUT", "FILAH", "JOURNALIST"], "range": ["#e74c3c", "#3498db", "#27ae60"]}, "type": "nominal"}, "opacity": {"condition": {"param": "param_9b7fe2131182bc86", "value": 1}, "value": 0.55}, "strokeWidth": {"condition": {"param": "param_9b7fe2131182bc86", "value": 3}, "value": 1}, "theta": {"field": "total", "stack": true, "type": "quantitative"}, "tooltip": [{"field": "dataset", "type": "nominal"}, {"field": "total", "title": "Intera\u00e7\u00f5es", "type": "quantitative"}]}, "height": 260, "name": "view_bbfc1ac077d070d9_0", "title": "Cobertura: volume por fonte (passe o mouse!)", "width": 260}, {"data": {"name": "data-77f6e55ed6b97516d696ce4907774aaa"}, "mark": {"type": "arc", "innerRadius": 0, "outerRadius": 120, "stroke": "white", "strokeWidth": 1}, "encoding": {"color": {"field": "tipo", "scale": {"domain": ["Positivo", "Neutro", "Negativo"], "range": ["#27ae60", "#95a5a6", "#e74c3c"]}, "type": "nominal"}, "opacity": {"condition": {"param": "param_c6d5558c4b31bee2", "value": 1}, "value": 0.55}, "strokeWidth": {"condition": {"param": "param_c6d5558c4b31bee2", "value": 3}, "value": 1}, "theta": {"field": "qtd", "stack": true, "type": "quantitative"}, "tooltip": [{"field": "tipo", "type": "nominal"}, {"field": "qtd", "title": "Intera\u00e7\u00f5es", "type": "quantitative"}]}, "height": 260, "name": "view_5b5dbaf3197521c7_1", "title": "JOURNALIST: positivos vs negativos (passe o mouse!)", "width": 260}], "params": [{"name": "param_9b7fe2131182bc86", "select": {"type": "point", "fields": ["dataset"], "on": "mouseover"}, "views": ["view_bbfc1ac077d070d9_0"]}, {"name": "param_c6d5558c4b31bee2", "select": {"type": "point", "fields": ["tipo"], "on": "mouseover"}, "views": ["view_5b5dbaf3197521c7_1"]}], "title": {"text": "Quest\u00e3o 3: Acusa\u00e7\u00f5es ENFRAQUECIDAS \u2014 TROUT e FILAH t\u00eam menos dados", "fontSize": 14, "subtitle": "TROUT = 41% e FILAH = 55% do dataset completo. Pizza esquerda: volume por fonte."}, "$schema": "https://vega.github.io/schema/vega-lite/v6.1.0.json", "datasets": {"data-a66d32dab0c60bf4dea9a3bf513760a2": [{"dataset": "FILAH", "sent_medio": 0.4288990825688073, "total": 218, "positivos": 164, "negativos": 36, "neutros": 18}, {"dataset": "JOURNALIST", "sent_medio": 0.5552763819095478, "total": 398, "positivos": 324, "negativos": 48, "neutros": 26}, {"dataset": "TROUT", "sent_medio": 0.39999999999999997, "total": 164, "positivos": 114, "negativos": 28, "neutros": 22}], "data-77f6e55ed6b97516d696ce4907774aaa": [{"tipo": "Negativo", "qtd": 48}, {"tipo": "Neutro", "qtd": 26}, {"tipo": "Positivo", "qtd": 324}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

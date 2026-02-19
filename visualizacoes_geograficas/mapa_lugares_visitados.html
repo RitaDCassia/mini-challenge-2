@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapa Geográfico - COOTEFOO</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; }
+        #map { height: 100vh; width: 100%; }
+        .info-panel {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 1000;
+            max-width: 350px;
+        }
+        .info-panel h2 { 
+            margin: 0 0 15px 0; 
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .legend { margin: 15px 0; }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid #333;
+        }
+        .stats { 
+            margin-top: 15px; 
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+            font-size: 0.9em;
+        }
+        .zone-stat {
+            margin: 5px 0;
+            padding: 5px;
+            background: #f8f9fa;
+            border-radius: 5px;
+        }
+        .filter-buttons {
+            margin: 15px 0;
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        .filter-btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85em;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .btn-trout { background: #FF6B6B; color: white; }
+        .btn-filah { background: #4ECDC4; color: white; }
+        .btn-journalist { background: #95E1D3; color: white; }
+        .btn-all { background: #7f8c8d; color: white; }
+        .active { box-shadow: 0 0 0 3px #2c3e50; }
+    </style>
+</head>
+<body>
+    <div class="info-panel">
+        <h2>🗺️ Oceanus - COOTEFOO</h2>
+        <p><strong>Lugares Visitados</strong></p>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn btn-all active" onclick="filterDataset('ALL')">Todos</button>
+            <button class="filter-btn btn-trout" onclick="filterDataset('TROUT')">TROUT</button>
+            <button class="filter-btn btn-filah" onclick="filterDataset('FILAH')">FILAH</button>
+            <button class="filter-btn btn-journalist" onclick="filterDataset('JOURNALIST')">JOURNALIST</button>
+        </div>
+        
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-color" style="background: #FF6B6B;"></div>
+                <span>TROUT (30 lugares)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #4ECDC4;"></div>
+                <span>FILAH (59 lugares)</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background: #95E1D3;"></div>
+                <span>JOURNALIST (159 lugares)</span>
+            </div>
+        </div>
+        
+        <div class="stats">
+            <strong>📊 Por Zona:</strong>
+            <div class="zone-stat"><strong>tourism:</strong> FILAH=4 JOURNALIST=4 TROUT=3</div>
+            <div class="zone-stat"><strong>commercial:</strong> JOURNALIST=90 FILAH=55 TROUT=3</div>
+            <div class="zone-stat"><strong>residential:</strong> JOURNALIST=29 TROUT=1</div>
+            <div class="zone-stat"><strong>industrial:</strong> JOURNALIST=5 TROUT=2</div>
+        </div>
+    </div>
+    
+    <div id="map"></div>
+    
+    <script>
+        // Inicializar mapa
+        var map = L.map('map').setView([39.4, -165.2], 10);
+        
+        // Tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors',
+            maxZoom: 18
+        }).addTo(map);
+        
+        // Cores
+        var colors = {
+            'TROUT': '#FF6B6B',
+            'FILAH': '#4ECDC4',
+            'JOURNALIST': '#95E1D3'
+        };
+        
+        // Cores por zona
+        var zoneColors = {
+            'tourism': '#FFD93D',
+            'fishing': '#6BCB77',
+            'commercial': '#95A5A6',
+            'residential': '#E8B4B8',
+            'industrial': '#A8DADC',
+            'government': '#457B9D',
+            'unknown': '#999999'
+        };
+        
+        // Dados
+        var dados = {"FILAH": [{"name": "The Bait & Stich", "lat": -165.9570387791253, "lon": 39.09481909072149, "zone": "tourism"}, {"name": "Dock & Roll Hall of Fame", "lat": -164.35807949540566, "lon": 39.42597256526823, "zone": "tourism"}, {"name": "Sem nome", "lat": -164.33880553523505, "lon": 39.41323924354682, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.89024291493132, "lon": 39.66693913163159, "zone": "tourism"}, {"name": "Sem nome", "lat": -164.41392243354372, "lon": 39.43735475916919, "zone": "tourism"}, {"name": "Sem nome", "lat": -164.41438507253233, "lon": 39.4407566449354, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.52350414705472, "lon": 39.327977300859104, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.60212892098892, "lon": 39.539400062780324, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.5321190847844, "lon": 39.32248470148234, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.5585389745007, "lon": 39.08794751195976, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.3801333823309, "lon": 39.424502912609306, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.5704574908293, "lon": 39.52913213659554, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.8863935797117, "lon": 39.662488375807364, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.40989095175962, "lon": 39.437221690449086, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.5854576077611, "lon": 39.554646101240856, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.3369180900125, "lon": 39.41622319456882, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.57153094697804, "lon": 39.53094821718481, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.59860697329043, "lon": 39.54135367042492, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.95607396535178, "lon": 39.09538178424596, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.586772281808, "lon": 39.5186259834855, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.61135768688638, "lon": 39.53430935420588, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.59696350861552, "lon": 39.54178810610754, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.58886613919256, "lon": 39.52614305085934, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.59811479738505, "lon": 39.55016159675058, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.60467062257007, "lon": 39.547945019056534, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.59625808330424, "lon": 39.54334627362747, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.6003499240121, "lon": 39.55045654962996, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.59964180138792, "lon": 39.550885245266905, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.5996498661283, "lon": 39.549250613806926, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.3774348843228, "lon": 39.423192848263504, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.53061865849085, "lon": 39.32870138443529, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.57153546603948, "lon": 39.528447644428816, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.8837775687294, "lon": 39.653684239741814, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.37659530325868, "lon": 39.42172904532362, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.5262967223286, "lon": 39.32875397539827, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.5290654285621, "lon": 39.328911028868646, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.55991395481811, "lon": 39.086134125369234, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.58096016626126, "lon": 39.26133205891986, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.69083873674674, "lon": 39.003818752589076, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.54490102330814, "lon": 39.31982679862941, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.5802398942776, "lon": 39.26483078791759, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.384824809446, "lon": 39.42718772248599, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.95415341508547, "lon": 39.09305249360618, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.8844400898808, "lon": 39.6617441194465, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.5557559462198, "lon": 39.08690084291576, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.69082493674676, "lon": 39.00455045258907, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.88340437738646, "lon": 39.654303626108764, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.33606725277482, "lon": 39.417646687893374, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.55447862732095, "lon": 39.08172551394063, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.5579795343852, "lon": 39.08585385890894, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.6132829440773, "lon": 39.5409827974782, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.95780617288898, "lon": 39.09599365570965, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.57842655752808, "lon": 39.26780658183567, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.38811752620364, "lon": 39.42828336976685, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.33919187554704, "lon": 39.41264188249742, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.5567391887199, "lon": 39.08157567999374, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.52604109211052, "lon": 39.32737587772698, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.88441032865, "lon": 39.66352526741037, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.61740966292393, "lon": 39.540568884189106, "zone": "commercial"}], "JOURNALIST": [{"name": "The Bait & Stich", "lat": -165.9570387791253, "lon": 39.09481909072149, "zone": "tourism"}, {"name": "Anchor Way Grill", "lat": -165.89024291493132, "lon": 39.66693913163159, "zone": "tourism"}, {"name": "Himark City Hall", "lat": -165.88410403403049, "lon": 39.66355038525348, "zone": "government"}, {"name": "Lomark Civic Plaza", "lat": -165.59719356711753, "lon": 39.521992579121736, "zone": "government"}, {"name": "Tropics Environmental Hub", "lat": -164.56100199599447, "lon": 39.27513421446645, "zone": "government"}, {"name": "Dock & Roll Hall of Fame", "lat": -164.35807949540566, "lon": 39.42597256526823, "zone": "tourism"}, {"name": "Sem nome", "lat": -165.69052499370062, "lon": 38.98619322533421, "zone": "government"}, {"name": "Sem nome", "lat": -164.5617706590138, "lon": 39.085916893028504, "zone": "government"}, {"name": "Sem nome", "lat": -164.56334829936853, "lon": 39.27182934781, "zone": "government"}, {"name": "Sem nome", "lat": -164.5619100225969, "lon": 39.271378990764816, "zone": "government"}, {"name": "Sem nome", "lat": -164.384824809446, "lon": 39.42718772248599, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.37123305208138, "lon": 39.42202773680567, "zone": "government"}, {"name": "Sem nome", "lat": -164.39959047333537, "lon": 39.4325916424221, "zone": "government"}, {"name": "Sem nome", "lat": -165.57998219472879, "lon": 39.54770000767645, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.75677149453168, "lon": 39.594240090235004, "zone": "connector"}, {"name": "Sem nome", "lat": -165.95536906156963, "lon": 39.09578125508084, "zone": "government"}, {"name": "Sem nome", "lat": -165.69580273674674, "lon": 39.00556395258907, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.34841703185134, "lon": 39.42079404307065, "zone": "residential"}, {"name": "Sem nome", "lat": -164.3499556650031, "lon": 39.42398265227752, "zone": "government"}, {"name": "Sem nome", "lat": -165.59811479738505, "lon": 39.55016159675058, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.58690251542836, "lon": 39.511543954732794, "zone": "government"}, {"name": "Sem nome", "lat": -165.8834821103486, "lon": 39.654055788668906, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.88193775383604, "lon": 39.657052492613595, "zone": "government"}, {"name": "Sem nome", "lat": -165.95445417136068, "lon": 39.09221996333593, "zone": "government"}, {"name": "Sem nome", "lat": -164.40892536689856, "lon": 39.440779216574775, "zone": "government"}, {"name": "Sem nome", "lat": -165.88561230643285, "lon": 39.65564904671655, "zone": "government"}, {"name": "Sem nome", "lat": -165.60467062257007, "lon": 39.547945019056534, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.5764102688019, "lon": 39.53856305049022, "zone": "government"}, {"name": "Sem nome", "lat": -165.58938606887824, "lon": 39.55789839549127, "zone": "industrial"}, {"name": "Sem nome", "lat": -165.56286099848157, "lon": 39.52326717231431, "zone": "government"}, {"name": "Sem nome", "lat": -165.88836749842514, "lon": 39.66613244830564, "zone": "residential"}, {"name": "Sem nome", "lat": -164.34341465950638, "lon": 39.41518140613042, "zone": "residential"}, {"name": "Sem nome", "lat": -164.3405394542059, "lon": 39.4253968077931, "zone": "government"}, {"name": "Sem nome", "lat": -164.35414241114626, "lon": 39.431952595239245, "zone": "government"}, {"name": "Sem nome", "lat": -165.59625808330424, "lon": 39.54334627362747, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.68811073674675, "lon": 39.00557845258907, "zone": "residential"}, {"name": "Sem nome", "lat": -165.95318240998887, "lon": 39.09596026344447, "zone": "residential"}, {"name": "Sem nome", "lat": -165.6003499240121, "lon": 39.55045654962996, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.3360581789102, "lon": 39.41241400428792, "zone": "government"}, {"name": "Sem nome", "lat": -165.69023073674674, "lon": 39.004597552589075, "zone": "residential"}, {"name": "Sem nome", "lat": -164.33632554127007, "lon": 39.4228595190966, "zone": "residential"}, {"name": "Sem nome", "lat": -164.41392243354372, "lon": 39.43735475916919, "zone": "tourism"}, {"name": "Sem nome", "lat": -164.40674823511532, "lon": 39.438693635350795, "zone": "government"}, {"name": "Sem nome", "lat": -164.55632875323528, "lon": 39.0892642147386, "zone": "residential"}, {"name": "Sem nome", "lat": -165.88276569384072, "lon": 39.66152345845989, "zone": "government"}, {"name": "Sem nome", "lat": -164.3496178491704, "lon": 39.418077966463436, "zone": "residential"}, {"name": "Sem nome", "lat": -164.57730210407283, "lon": 39.26024485966231, "zone": "government"}, {"name": "Sem nome", "lat": -164.5585389745007, "lon": 39.08794751195976, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.5583491882419, "lon": 39.08565208320112, "zone": "government"}, {"name": "Sem nome", "lat": -165.67928633674674, "lon": 38.99644715258907, "zone": "industrial"}, {"name": "Sem nome", "lat": -164.5262967223286, "lon": 39.32875397539827, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.95780617288898, "lon": 39.09599365570965, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.537200370306, "lon": 39.32119732529493, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.33880553523505, "lon": 39.41323924354682, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.33601742546975, "lon": 39.40906459131738, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.57590844860275, "lon": 39.52358567240899, "zone": "residential"}, {"name": "Sem nome", "lat": -164.41379519825202, "lon": 39.43895353715896, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.59964180138792, "lon": 39.550885245266905, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.59094527419813, "lon": 39.52979101832478, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.5996498661283, "lon": 39.549250613806926, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.33798234872467, "lon": 39.42199384440688, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.41457355517758, "lon": 39.439205583417454, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.95415341508547, "lon": 39.09305249360618, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.3774348843228, "lon": 39.423192848263504, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.41438507253233, "lon": 39.4407566449354, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.8844400898808, "lon": 39.6617441194465, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.57202207305323, "lon": 39.51384287249994, "zone": "residential"}, {"name": "Sem nome", "lat": -164.5557559462198, "lon": 39.08690084291576, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.53061865849085, "lon": 39.32870138443529, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.37325493253616, "lon": 39.42441893713116, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.88536403880295, "lon": 39.6616649929698, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.57955541831475, "lon": 39.515045409243875, "zone": "residential"}, {"name": "Sem nome", "lat": -164.52350414705472, "lon": 39.327977300859104, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.57153546603948, "lon": 39.528447644428816, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.8837775687294, "lon": 39.653684239741814, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.5566138703274, "lon": 39.08771864411137, "zone": "government"}, {"name": "Sem nome", "lat": -164.3467978814026, "lon": 39.419815693912916, "zone": "residential"}, {"name": "Sem nome", "lat": -164.35047346259358, "lon": 39.41962100054277, "zone": "residential"}, {"name": "Sem nome", "lat": -164.3517579822531, "lon": 39.42026654722918, "zone": "residential"}, {"name": "Sem nome", "lat": -165.69082493674676, "lon": 39.00455045258907, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.60212892098892, "lon": 39.539400062780324, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.56866837442223, "lon": 39.51146909607778, "zone": "residential"}, {"name": "Sem nome", "lat": -164.54876620296454, "lon": 39.100137684097696, "zone": "residential"}, {"name": "Sem nome", "lat": -165.59197117413012, "lon": 39.555853129130476, "zone": "industrial"}, {"name": "Sem nome", "lat": -164.5321190847844, "lon": 39.32248470148234, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.57564396402526, "lon": 39.261334785821575, "zone": "government"}, {"name": "Sem nome", "lat": -165.88340437738646, "lon": 39.654303626108764, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.33606725277482, "lon": 39.417646687893374, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.57531017352153, "lon": 39.54023822957141, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.55603550035772, "lon": 39.08875282271692, "zone": "residential"}, {"name": "Sem nome", "lat": -164.558629732314, "lon": 39.08791538378956, "zone": "government"}, {"name": "Sem nome", "lat": -165.68780873674675, "lon": 38.989936752589074, "zone": "government"}, {"name": "Sem nome", "lat": -165.88441032865, "lon": 39.66352526741037, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.88630464756835, "lon": 39.66341841079805, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.36799923490443, "lon": 39.421663072458536, "zone": "residential"}, {"name": "Sem nome", "lat": -165.60150681224695, "lon": 39.5424433388314, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.3801333823309, "lon": 39.424502912609306, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.5704574908293, "lon": 39.52913213659554, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.58070030913012, "lon": 39.54984121830518, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.37659530325868, "lon": 39.42172904532362, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.95607396535178, "lon": 39.09538178424596, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.55447862732095, "lon": 39.08172551394063, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.58947086316522, "lon": 39.51042346350449, "zone": "residential"}, {"name": "Sem nome", "lat": -164.58389497379846, "lon": 39.26275631320182, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.3411506508738, "lon": 39.42432778411088, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.5290654285621, "lon": 39.328911028868646, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.58607156562766, "lon": 39.527456507459455, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.55991395481811, "lon": 39.086134125369234, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.8863935797117, "lon": 39.662488375807364, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.95263136031565, "lon": 39.095058817413005, "zone": "residential"}, {"name": "Sem nome", "lat": -164.40989095175962, "lon": 39.437221690449086, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.55593913947072, "lon": 39.08869176217771, "zone": "residential"}, {"name": "Sem nome", "lat": -164.55740845861612, "lon": 39.08847582621727, "zone": "residential"}, {"name": "Sem nome", "lat": -164.33197611092436, "lon": 39.411691353439345, "zone": "residential"}, {"name": "Sem nome", "lat": -164.3883685651764, "lon": 39.42786215751138, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.5579795343852, "lon": 39.08585385890894, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.5854576077611, "lon": 39.554646101240856, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.58096016626126, "lon": 39.26133205891986, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.5883492289449, "lon": 39.55828593604745, "zone": "industrial"}, {"name": "Sem nome", "lat": -164.3369180900125, "lon": 39.41622319456882, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.6072588278771, "lon": 39.53826412214878, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.57153094697804, "lon": 39.53094821718481, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.5864364027186, "lon": 39.52896302383741, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.56049553295816, "lon": 39.27092042261076, "zone": "government"}, {"name": "Sem nome", "lat": -164.58045350781092, "lon": 39.259471688756506, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.69083873674674, "lon": 39.003818752589076, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.59860697329043, "lon": 39.54135367042492, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.6132829440773, "lon": 39.5409827974782, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.57092489242063, "lon": 39.51309449989922, "zone": "residential"}, {"name": "Sem nome", "lat": -164.5308015228798, "lon": 39.328773386832836, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.55520097644765, "lon": 39.08250712294721, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.586772281808, "lon": 39.5186259834855, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.60004469728094, "lon": 39.54127808142372, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.57842655752808, "lon": 39.26780658183567, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.60396576138874, "lon": 39.52055336367821, "zone": "residential"}, {"name": "Sem nome", "lat": -165.59151644938083, "lon": 39.520972122761215, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.59184303625634, "lon": 39.53140438782268, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.38811752620364, "lon": 39.42828336976685, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.5867337778187, "lon": 39.52005429261968, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.95176446036754, "lon": 39.09561590265777, "zone": "residential"}, {"name": "Sem nome", "lat": -164.33919187554704, "lon": 39.41264188249742, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.5758038340333, "lon": 39.541084474659506, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.61135768688638, "lon": 39.53430935420588, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.6174453298977, "lon": 39.541057861199796, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.5567391887199, "lon": 39.08157567999374, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.34729475221536, "lon": 39.41750748842046, "zone": "residential"}, {"name": "Sem nome", "lat": -164.54490102330814, "lon": 39.31982679862941, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.52604109211052, "lon": 39.32737587772698, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.59696350861552, "lon": 39.54178810610754, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.5725492704693, "lon": 39.5340432052102, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.59188946664216, "lon": 39.55581300760995, "zone": "industrial"}, {"name": "Sem nome", "lat": -165.58886613919256, "lon": 39.52614305085934, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.5807288348224, "lon": 39.269265145618974, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.53862341055785, "lon": 39.32305503390545, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.59319558406224, "lon": 39.52821986934217, "zone": "residential"}, {"name": "Sem nome", "lat": -164.55774386550792, "lon": 39.087195010544754, "zone": "commercial"}, {"name": "Sem nome", "lat": -164.5802398942776, "lon": 39.26483078791759, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.59052161686145, "lon": 39.52070702229265, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.61740966292393, "lon": 39.540568884189106, "zone": "commercial"}], "TROUT": [{"name": "The Bait & Stich", "lat": -165.9570387791253, "lon": 39.09481909072149, "zone": "tourism"}, {"name": "Sem nome", "lat": -164.5619100225969, "lon": 39.271378990764816, "zone": "government"}, {"name": "Sem nome", "lat": -164.35807949540566, "lon": 39.42597256526823, "zone": "tourism"}, {"name": "Sem nome", "lat": -165.95536906156963, "lon": 39.09578125508084, "zone": "government"}, {"name": "Sem nome", "lat": -165.5764102688019, "lon": 39.53856305049022, "zone": "government"}, {"name": "Sem nome", "lat": -165.88276569384072, "lon": 39.66152345845989, "zone": "government"}, {"name": "Sem nome", "lat": -164.40892536689856, "lon": 39.440779216574775, "zone": "government"}, {"name": "Sem nome", "lat": -165.89024291493132, "lon": 39.66693913163159, "zone": "tourism"}, {"name": "Sem nome", "lat": -165.88410403403049, "lon": 39.66355038525348, "zone": "government"}, {"name": "Sem nome", "lat": -165.68780873674675, "lon": 38.989936752589074, "zone": "government"}, {"name": "Sem nome", "lat": -164.56100199599447, "lon": 39.27513421446645, "zone": "government"}, {"name": "Sem nome", "lat": -164.57730210407283, "lon": 39.26024485966231, "zone": "government"}, {"name": "Sem nome", "lat": -165.88561230643285, "lon": 39.65564904671655, "zone": "government"}, {"name": "Sem nome", "lat": -165.58690251542836, "lon": 39.511543954732794, "zone": "government"}, {"name": "Sem nome", "lat": -165.75677149453168, "lon": 39.594240090235004, "zone": "connector"}, {"name": "Sem nome", "lat": -165.88193775383604, "lon": 39.657052492613595, "zone": "government"}, {"name": "Sem nome", "lat": -165.95445417136068, "lon": 39.09221996333593, "zone": "government"}, {"name": "Sem nome", "lat": -164.3360581789102, "lon": 39.41241400428792, "zone": "government"}, {"name": "Sem nome", "lat": -165.56286099848157, "lon": 39.52326717231431, "zone": "government"}, {"name": "Sem nome", "lat": -165.6003499240121, "lon": 39.55045654962996, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.59964180138792, "lon": 39.550885245266905, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.69023073674674, "lon": 39.004597552589075, "zone": "residential"}, {"name": "Sem nome", "lat": -165.67928633674674, "lon": 38.99644715258907, "zone": "industrial"}, {"name": "Sem nome", "lat": -165.69052499370062, "lon": 38.98619322533421, "zone": "government"}, {"name": "Sem nome", "lat": -164.37123305208138, "lon": 39.42202773680567, "zone": "government"}, {"name": "Sem nome", "lat": -165.95607396535178, "lon": 39.09538178424596, "zone": "commercial"}, {"name": "Sem nome", "lat": -165.59197117413012, "lon": 39.555853129130476, "zone": "industrial"}, {"name": "Sem nome", "lat": -164.56334829936853, "lon": 39.27182934781, "zone": "government"}, {"name": "Sem nome", "lat": -164.5617706590138, "lon": 39.085916893028504, "zone": "government"}, {"name": "Sem nome", "lat": -165.59719356711753, "lon": 39.521992579121736, "zone": "government"}]};
+        
+        // Armazenar markers
+        var markers = {
+            'TROUT': [],
+            'FILAH': [],
+            'JOURNALIST': []
+        };
+        
+        // Adicionar marcadores
+        Object.keys(dados).forEach(function(dataset) {
+            dados[dataset].forEach(function(lugar) {
+                var marker = L.circleMarker([lugar.lat, lugar.lon], {
+                    color: '#333',
+                    fillColor: zoneColors[lugar.zone] || '#999',
+                    fillOpacity: 0.8,
+                    radius: 7,
+                    weight: 2,
+                    className: 'marker-' + dataset
+                });
+                
+                marker.bindPopup(
+                    '<div style="min-width: 200px;">' +
+                    '<h3 style="margin: 0 0 10px 0; color: ' + colors[dataset] + ';">' + lugar.name + '</h3>' +
+                    '<p><strong>Zona:</strong> ' + lugar.zone + '</p>' +
+                    '<p><strong>Dataset:</strong> ' + dataset + '</p>' +
+                    '<p><strong>Coords:</strong> ' + lugar.lat.toFixed(4) + ', ' + lugar.lon.toFixed(4) + '</p>' +
+                    '</div>'
+                );
+                
+                markers[dataset].push(marker);
+                marker.addTo(map);
+            });
+        });
+        
+        // Função de filtro
+        var currentFilter = 'ALL';
+        
+        function filterDataset(dataset) {
+            // Atualizar botões
+            document.querySelectorAll('.filter-btn').forEach(function(btn) {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            currentFilter = dataset;
+            
+            // Mostrar/esconder markers
+            Object.keys(markers).forEach(function(ds) {
+                markers[ds].forEach(function(marker) {
+                    if (dataset === 'ALL' || ds === dataset) {
+                        map.addLayer(marker);
+                    } else {
+                        map.removeLayer(marker);
+                    }
+                });
+            });
+        }
+        
+        // Adicionar cluster de marcadores para melhor visualização
+        console.log('Mapa carregado com ' + 248 + ' lugares');
+    </script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.1.0"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-bb36f390b5593f1db14d2feb61d94cc8"}, "mark": {"type": "bar"}, "encoding": {"color": {"field": "diferenca", "type": "quantitative"}, "x": {"field": "diferenca", "type": "quantitative"}, "y": {"field": "pessoa", "sort": "-x", "type": "nominal"}}, "height": 280, "title": "Q7: Membros mais impactados pelo vi\u00e9s FILAH", "width": 450, "$schema": "https://vega.github.io/schema/vega-lite/v6.1.0.json", "datasets": {"data-bb36f390b5593f1db14d2feb61d94cc8": [{"pessoa": "Carol Limpet", "FILAH": 0.6547619047619048, "JOURNALIST": 0.6547619047619048, "TROUT": null, "diferenca": 0.0}, {"pessoa": "Seal", "FILAH": 0.10833333333333334, "JOURNALIST": 0.10833333333333334, "TROUT": 0.10833333333333334, "diferenca": 0.0}, {"pessoa": "Simone Kat", "FILAH": 0.46904761904761905, "JOURNALIST": 0.46904761904761905, "TROUT": null, "diferenca": 0.0}, {"pessoa": "Ed Helpsford", "FILAH": null, "JOURNALIST": 0.7, "TROUT": 0.7, "diferenca": null}, {"pessoa": "Tante Titan", "FILAH": null, "JOURNALIST": 0.8194444444444444, "TROUT": null, "diferenca": null}, {"pessoa": "Teddy Goldstein", "FILAH": null, "JOURNALIST": 0.34375, "TROUT": 0.34375, "diferenca": null}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

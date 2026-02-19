@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.1.0"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-f1122c65d8784eaadf5b3deddc18f7d8"}, "mark": {"type": "bar"}, "encoding": {"color": {"value": "#e74c3c"}, "x": {"field": "faltando", "type": "quantitative"}, "y": {"field": "industry", "sort": "-x", "type": "nominal"}}, "height": 280, "title": "Q6: Intera\u00e7\u00f5es em JOURNALIST ausentes em TROUT", "width": 450, "$schema": "https://vega.github.io/schema/vega-lite/v6.1.0.json", "datasets": {"data-f1122c65d8784eaadf5b3deddc18f7d8": [{"industry": "tourism", "FILAH": 100, "JOURNALIST": 166, "TROUT": 46, "faltando": 120}, {"industry": "small vessel", "FILAH": 78, "JOURNALIST": 108, "TROUT": 62, "faltando": 46}, {"industry": "large vessel", "FILAH": 54, "JOURNALIST": 88, "TROUT": 68, "faltando": 20}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>
