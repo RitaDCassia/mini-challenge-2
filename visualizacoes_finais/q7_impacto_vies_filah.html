@@ -1,6 +1,20 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impacto do Viés do FILAH | VAST MC2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../lib/theme_profissional.css">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impacto do Viés do FILAH | VAST MC2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../lib/theme_profissional.css">
+    
   <meta charset="UTF-8">
   <style>
     #vis.vega-embed {
@@ -16,12 +30,24 @@
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.1.0"></script>
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+
+
 </head>
 <body>
-  <div id="vis"></div>
+    <header class="viz-header">
+        <h1>Impacto do Viés do FILAH</h1>
+        <p class="subtitle">Membros mais distorcidos pela amostragem parcial do FILAH</p>
+        <div class="breadcrumb"><span style="font-size:0.75rem;background:#e2e8f0;padding:4px 8px;border-radius:4px;color:#64748b;">Questão 7</span> <a href="../INDEX.html">← Voltar ao índice</a></div>
+    </header>
+    <main class="viz-content"><header class="viz-header">
+        <h1>Impacto do Viés do FILAH</h1>
+        <p class="subtitle">Membros mais distorcidos pela amostragem parcial do FILAH</p>
+        <div class="breadcrumb"><span style="font-size:0.75rem;background:#e2e8f0;padding:4px 8px;border-radius:4px;color:#64748b;">Questão 7</span> <a href="../INDEX.html">← Voltar ao índice</a></div>
+    </header>
+    <main class="viz-content"><div id="vis"></div>
   <script>
     (function(vegaEmbed) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-bb36f390b5593f1db14d2feb61d94cc8"}, "mark": {"type": "bar"}, "encoding": {"color": {"field": "diferenca", "type": "quantitative"}, "x": {"field": "diferenca", "type": "quantitative"}, "y": {"field": "pessoa", "sort": "-x", "type": "nominal"}}, "height": 280, "title": "Q7: Membros mais impactados pelo vi\u00e9s FILAH", "width": 450, "$schema": "https://vega.github.io/schema/vega-lite/v6.1.0.json", "datasets": {"data-bb36f390b5593f1db14d2feb61d94cc8": [{"pessoa": "Carol Limpet", "FILAH": 0.6547619047619048, "JOURNALIST": 0.6547619047619048, "TROUT": null, "diferenca": 0.0}, {"pessoa": "Seal", "FILAH": 0.10833333333333334, "JOURNALIST": 0.10833333333333334, "TROUT": 0.10833333333333334, "diferenca": 0.0}, {"pessoa": "Simone Kat", "FILAH": 0.46904761904761905, "JOURNALIST": 0.46904761904761905, "TROUT": null, "diferenca": 0.0}, {"pessoa": "Ed Helpsford", "FILAH": null, "JOURNALIST": 0.7, "TROUT": 0.7, "diferenca": null}, {"pessoa": "Tante Titan", "FILAH": null, "JOURNALIST": 0.8194444444444444, "TROUT": null, "diferenca": null}, {"pessoa": "Teddy Goldstein", "FILAH": null, "JOURNALIST": 0.34375, "TROUT": 0.34375, "diferenca": null}]}};
+      var spec = {"config": {"view": {"continuousWidth": 400, "continuousHeight": 300, "strokeWidth": 0}, "title": {"font": "DM Sans", "fontSize": 15, "fontWeight": 600}, "axis": {"labelFont": "DM Sans", "titleFont": "DM Sans", "labelFontSize": 11, "domain": true, "domainColor": "#e2e8f0", "grid": true, "gridColor": "#e2e8f0", "gridOpacity": 0.8, "tickSize": 0, "titleFontSize": 12}, "legend": {"labelFont": "DM Sans", "titleFont": "DM Sans"}}, "data": {"name": "data-c01cb88d5859394f302caabb11990b5c"}, "mark": {"type": "bar", "cornerRadiusTopLeft": 2, "cornerRadiusTopRight": 2, "size": 28}, "encoding": {"color": {"value": "#c4b5fd"}, "tooltip": [{"field": "pessoa", "type": "nominal"}, {"field": "diferenca", "format": ".3f", "title": "Diferen\u00e7a", "type": "quantitative"}], "x": {"axis": {"domain": true, "domainColor": "#e2e8f0", "grid": true, "gridColor": "#e2e8f0", "gridOpacity": 0.9, "labelFont": "DM Sans", "labelFontSize": 11, "tickSize": 0, "titleFont": "DM Sans", "titleFontSize": 12}, "field": "diferenca", "scale": {"domain": [0, 0.942361111111111]}, "title": "|FILAH \u2212 JOURNALIST| (magnitude do vi\u00e9s)", "type": "quantitative"}, "y": {"axis": {"domain": true, "domainColor": "#e2e8f0", "grid": true, "gridColor": "#e2e8f0", "gridOpacity": 0.9, "labelFont": "DM Sans", "labelFontSize": 11, "tickSize": 0, "titleFont": "DM Sans", "titleFontSize": 12}, "field": "pessoa", "sort": "-x", "title": "Membro", "type": "nominal"}}, "height": 340, "padding": 40, "title": {"text": "Q7: Membros mais impactados pelo vi\u00e9s do FILAH", "fontSize": 16, "fontWeight": 600, "subtitle": "Quanto maior a barra, maior a distor\u00e7\u00e3o entre FILAH e o dataset completo.", "subtitleColor": "#64748b", "subtitleFontSize": 12}, "width": 520, "$schema": "https://vega.github.io/schema/vega-lite/v6.1.0.json", "datasets": {"data-c01cb88d5859394f302caabb11990b5c": [{"pessoa": "Tante Titan", "FILAH": 0.0, "JOURNALIST": 0.8194444444444444, "TROUT": 0.0, "diferenca": 0.8194444444444444}, {"pessoa": "Ed Helpsford", "FILAH": 0.0, "JOURNALIST": 0.7, "TROUT": 0.7, "diferenca": 0.7}, {"pessoa": "Teddy Goldstein", "FILAH": 0.0, "JOURNALIST": 0.34375, "TROUT": 0.34375, "diferenca": 0.34375}, {"pessoa": "Carol Limpet", "FILAH": 0.6547619047619048, "JOURNALIST": 0.6547619047619048, "TROUT": 0.0, "diferenca": 0.0}, {"pessoa": "Seal", "FILAH": 0.10833333333333334, "JOURNALIST": 0.10833333333333334, "TROUT": 0.10833333333333334, "diferenca": 0.0}, {"pessoa": "Simone Kat", "FILAH": 0.46904761904761905, "JOURNALIST": 0.46904761904761905, "TROUT": 0.0, "diferenca": 0.0}]}};
       var embedOpt = {"mode": "vega-lite"};
 
       function showError(el, error){
@@ -37,6 +63,8 @@
         .catch(error => showError(el, error));
     })(vegaEmbed);
 
-  </script>
+  </script></main>
+    <footer class="viz-footer">VAST Challenge 2025 — Mini-Challenge 2 · Rita de Cassia</footer></main>
+    <footer class="viz-footer">VAST Challenge 2025 — Mini-Challenge 2 · Rita de Cassia</footer>
 </body>
 </html>

@@ -1,6 +1,20 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heatmap: Membros × Tópicos | VAST MC2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../lib/theme_profissional.css">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heatmap: Membros × Tópicos | VAST MC2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../lib/theme_profissional.css">
+    
   <meta charset="UTF-8">
   <style>
     #vis.vega-embed {
@@ -16,12 +30,24 @@
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.1.0"></script>
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+
+
 </head>
 <body>
-  <div id="vis"></div>
+    <header class="viz-header">
+        <h1>Heatmap: Membros × Tópicos</h1>
+        <p class="subtitle">Sentimento médio de cada membro em cada tópico (dataset completo)</p>
+        <div class="breadcrumb"><span style="font-size:0.75rem;background:#e2e8f0;padding:4px 8px;border-radius:4px;color:#64748b;">Questão 2</span> <a href="../INDEX.html">← Voltar ao índice</a></div>
+    </header>
+    <main class="viz-content"><header class="viz-header">
+        <h1>Heatmap: Membros × Tópicos</h1>
+        <p class="subtitle">Sentimento médio de cada membro em cada tópico (dataset completo)</p>
+        <div class="breadcrumb"><span style="font-size:0.75rem;background:#e2e8f0;padding:4px 8px;border-radius:4px;color:#64748b;">Questão 2</span> <a href="../INDEX.html">← Voltar ao índice</a></div>
+    </header>
+    <main class="viz-content"><div id="vis"></div>
   <script>
     (function(vegaEmbed) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-7f9ee475f5052742829cafbdf767de92"}, "mark": {"type": "rect"}, "encoding": {"color": {"field": "sent_medio", "scale": {"domain": [-1, 1], "scheme": "redyellowgreen"}, "title": "Sentimento", "type": "quantitative"}, "tooltip": [{"field": "pessoa", "type": "nominal"}, {"field": "topico", "type": "nominal"}, {"field": "sent_medio", "format": ".2f", "type": "quantitative"}], "x": {"axis": {"labelAngle": -45}, "field": "topico", "title": "T\u00f3pico", "type": "nominal"}, "y": {"field": "pessoa", "title": "Membro da COOTEFOO", "type": "nominal"}}, "height": 400, "title": "Quest\u00e3o 2: Como Cada Membro se Posiciona em Cada T\u00f3pico (Heatmap)", "width": 800, "$schema": "https://vega.github.io/schema/vega-lite/v6.1.0.json", "datasets": {"data-7f9ee475f5052742829cafbdf767de92": [{"pessoa": "Carol Limpet", "topico": "marine_life_deck", "sent_medio": 0.5}, {"pessoa": "Carol Limpet", "topico": "renaming_park_himark", "sent_medio": 0.5}, {"pessoa": "Carol Limpet", "topico": "seafood_festival", "sent_medio": 0.75}, {"pessoa": "Carol Limpet", "topico": "waterfront_market", "sent_medio": 1.0}, {"pessoa": "Ed Helpsford", "topico": "affordable_housing", "sent_medio": 1.0}, {"pessoa": "Ed Helpsford", "topico": "concert", "sent_medio": 0.5}, {"pessoa": "Ed Helpsford", "topico": "low_volume_crane", "sent_medio": 1.0}, {"pessoa": "Ed Helpsford", "topico": "name_harbor_area", "sent_medio": 0.0}, {"pessoa": "Ed Helpsford", "topico": "name_inspection_office", "sent_medio": 0.0}, {"pessoa": "Ed Helpsford", "topico": "waterfront_market", "sent_medio": 1.0}, {"pessoa": "Seal", "topico": "expanding_tourist_wharf", "sent_medio": 0.1}, {"pessoa": "Seal", "topico": "fish_vacuum", "sent_medio": 0.0}, {"pessoa": "Seal", "topico": "low_volume_crane", "sent_medio": 0.1}, {"pessoa": "Seal", "topico": "statue_john_smoth", "sent_medio": 0.2}, {"pessoa": "Simone Kat", "topico": "affordable_housing", "sent_medio": -1.0}, {"pessoa": "Simone Kat", "topico": "expanding_tourist_wharf", "sent_medio": 0.5}, {"pessoa": "Simone Kat", "topico": "fish_vacuum", "sent_medio": -0.10000000000000002}, {"pessoa": "Simone Kat", "topico": "heritage_walking_tour", "sent_medio": 1.0}, {"pessoa": "Simone Kat", "topico": "low_volume_crane", "sent_medio": 0.75}, {"pessoa": "Simone Kat", "topico": "marine_life_deck", "sent_medio": 1.0}, {"pessoa": "Simone Kat", "topico": "name_inspection_office", "sent_medio": 0.0}, {"pessoa": "Simone Kat", "topico": "new_crane_lomark", "sent_medio": -0.5}, {"pessoa": "Simone Kat", "topico": "seafood_festival", "sent_medio": 0.75}, {"pessoa": "Simone Kat", "topico": "waterfront_market", "sent_medio": 0.75}, {"pessoa": "Tante Titan", "topico": "concert", "sent_medio": 0.5}, {"pessoa": "Tante Titan", "topico": "heritage_walking_tour", "sent_medio": 1.0}, {"pessoa": "Tante Titan", "topico": "name_harbor_area", "sent_medio": 1.0}, {"pessoa": "Tante Titan", "topico": "name_inspection_office", "sent_medio": 1.0}, {"pessoa": "Tante Titan", "topico": "renaming_park_himark", "sent_medio": 1.0}, {"pessoa": "Tante Titan", "topico": "seafood_festival", "sent_medio": 0.75}, {"pessoa": "Tante Titan", "topico": "statue_john_smoth", "sent_medio": 1.0}, {"pessoa": "Tante Titan", "topico": "waterfront_market", "sent_medio": 0.25}, {"pessoa": "Teddy Goldstein", "topico": "affordable_housing", "sent_medio": 1.0}, {"pessoa": "Teddy Goldstein", "topico": "expanding_tourist_wharf", "sent_medio": -0.5}, {"pessoa": "Teddy Goldstein", "topico": "fish_vacuum", "sent_medio": 0.5}, {"pessoa": "Teddy Goldstein", "topico": "marine_life_deck", "sent_medio": -0.5}, {"pessoa": "Teddy Goldstein", "topico": "new_crane_lomark", "sent_medio": 1.0}]}};
+      var spec = {"config": {"view": {"continuousWidth": 400, "continuousHeight": 300}, "title": {"font": "DM Sans", "fontSize": 15, "fontWeight": 600}, "axis": {"labelFont": "DM Sans", "titleFont": "DM Sans", "labelFontSize": 11, "domain": true, "domainColor": "#e2e8f0", "grid": true, "gridColor": "#e2e8f0", "gridOpacity": 0.8, "tickSize": 0, "titleFontSize": 12}, "legend": {"labelFont": "DM Sans", "titleFont": "DM Sans", "labelLimit": 100, "padding": 25}, "padding": {"left": 60, "top": 40, "right": 90, "bottom": 100}}, "data": {"name": "data-0b686d79570f286ccce749f8304e07f6"}, "mark": {"type": "rect", "stroke": "#e2e8f0", "strokeWidth": 0.5}, "encoding": {"color": {"field": "sent_medio", "legend": {"orient": "right", "padding": 20, "tickCount": 5, "titleLimit": 120}, "scale": {"domain": [-1, 0, 1], "range": ["#93c5fd", "#e2e8f0", "#86efac"]}, "title": "Sentimento", "type": "quantitative"}, "tooltip": [{"field": "pessoa", "type": "nominal"}, {"field": "topico", "type": "nominal"}, {"field": "sent_medio", "format": ".2f", "title": "Sent. m\u00e9dio", "type": "quantitative"}], "x": {"axis": {"domain": true, "domainColor": "#e2e8f0", "grid": true, "gridColor": "#e2e8f0", "gridOpacity": 0.9, "labelAngle": -60, "labelFont": "DM Sans", "labelFontSize": 10, "labelLimit": 120, "labelPadding": 12, "tickSize": 0, "titleFont": "DM Sans", "titleFontSize": 12, "titlePadding": 20}, "field": "topico", "sort": null, "title": "T\u00f3pico", "type": "nominal"}, "y": {"axis": {"domain": true, "domainColor": "#e2e8f0", "grid": true, "gridColor": "#e2e8f0", "gridOpacity": 0.9, "labelFont": "DM Sans", "labelFontSize": 11, "labelLimit": 140, "labelPadding": 12, "tickSize": 0, "titleFont": "DM Sans", "titleFontSize": 12, "titlePadding": 25}, "field": "pessoa", "sort": ["Seal", "Ed Helpsford", "Teddy Goldstein", "Simone Kat", "Tante Titan", "Carol Limpet"], "title": "Membro da COOTEFOO", "type": "nominal"}}, "height": 480, "title": {"text": "COOTEFOO \u00e9 enviesada como um todo? \u2014 N\u00e3o.", "fontSize": 16, "fontWeight": 600, "subtitle": "Sentimento m\u00e9dio de cada membro em cada t\u00f3pico (dataset JOURNALIST completo).", "subtitleColor": "#64748b", "subtitleFontSize": 12}, "width": 1200, "$schema": "https://vega.github.io/schema/vega-lite/v6.1.0.json", "datasets": {"data-0b686d79570f286ccce749f8304e07f6": [{"pessoa": "Carol Limpet", "topico": "marine_life_deck", "sent_medio": 0.5}, {"pessoa": "Carol Limpet", "topico": "renaming_park_himark", "sent_medio": 0.5}, {"pessoa": "Carol Limpet", "topico": "seafood_festival", "sent_medio": 0.75}, {"pessoa": "Carol Limpet", "topico": "waterfront_market", "sent_medio": 1.0}, {"pessoa": "Ed Helpsford", "topico": "affordable_housing", "sent_medio": 1.0}, {"pessoa": "Ed Helpsford", "topico": "concert", "sent_medio": 0.5}, {"pessoa": "Ed Helpsford", "topico": "low_volume_crane", "sent_medio": 1.0}, {"pessoa": "Ed Helpsford", "topico": "name_harbor_area", "sent_medio": 0.0}, {"pessoa": "Ed Helpsford", "topico": "name_inspection_office", "sent_medio": 0.0}, {"pessoa": "Ed Helpsford", "topico": "waterfront_market", "sent_medio": 1.0}, {"pessoa": "Seal", "topico": "expanding_tourist_wharf", "sent_medio": 0.1}, {"pessoa": "Seal", "topico": "fish_vacuum", "sent_medio": 0.0}, {"pessoa": "Seal", "topico": "low_volume_crane", "sent_medio": 0.1}, {"pessoa": "Seal", "topico": "statue_john_smoth", "sent_medio": 0.2}, {"pessoa": "Simone Kat", "topico": "affordable_housing", "sent_medio": -1.0}, {"pessoa": "Simone Kat", "topico": "expanding_tourist_wharf", "sent_medio": 0.5}, {"pessoa": "Simone Kat", "topico": "fish_vacuum", "sent_medio": -0.1}, {"pessoa": "Simone Kat", "topico": "heritage_walking_tour", "sent_medio": 1.0}, {"pessoa": "Simone Kat", "topico": "low_volume_crane", "sent_medio": 0.75}, {"pessoa": "Simone Kat", "topico": "marine_life_deck", "sent_medio": 1.0}, {"pessoa": "Simone Kat", "topico": "name_inspection_office", "sent_medio": 0.0}, {"pessoa": "Simone Kat", "topico": "new_crane_lomark", "sent_medio": -0.5}, {"pessoa": "Simone Kat", "topico": "seafood_festival", "sent_medio": 0.75}, {"pessoa": "Simone Kat", "topico": "waterfront_market", "sent_medio": 0.75}, {"pessoa": "Tante Titan", "topico": "concert", "sent_medio": 0.5}, {"pessoa": "Tante Titan", "topico": "heritage_walking_tour", "sent_medio": 1.0}, {"pessoa": "Tante Titan", "topico": "name_harbor_area", "sent_medio": 1.0}, {"pessoa": "Tante Titan", "topico": "name_inspection_office", "sent_medio": 1.0}, {"pessoa": "Tante Titan", "topico": "renaming_park_himark", "sent_medio": 1.0}, {"pessoa": "Tante Titan", "topico": "seafood_festival", "sent_medio": 0.75}, {"pessoa": "Tante Titan", "topico": "statue_john_smoth", "sent_medio": 1.0}, {"pessoa": "Tante Titan", "topico": "waterfront_market", "sent_medio": 0.25}, {"pessoa": "Teddy Goldstein", "topico": "affordable_housing", "sent_medio": 1.0}, {"pessoa": "Teddy Goldstein", "topico": "expanding_tourist_wharf", "sent_medio": -0.5}, {"pessoa": "Teddy Goldstein", "topico": "fish_vacuum", "sent_medio": 0.5}, {"pessoa": "Teddy Goldstein", "topico": "marine_life_deck", "sent_medio": -0.5}, {"pessoa": "Teddy Goldstein", "topico": "new_crane_lomark", "sent_medio": 1.0}]}};
       var embedOpt = {"mode": "vega-lite"};
 
       function showError(el, error){
@@ -37,6 +63,8 @@
         .catch(error => showError(el, error));
     })(vegaEmbed);
 
-  </script>
+  </script></main>
+    <footer class="viz-footer">VAST Challenge 2025 — Mini-Challenge 2 · Rita de Cassia</footer></main>
+    <footer class="viz-footer">VAST Challenge 2025 — Mini-Challenge 2 · Rita de Cassia</footer>
 </body>
 </html>

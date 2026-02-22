@@ -1,6 +1,20 @@
 <!DOCTYPE html>
-<html>
+<html lang="pt-BR">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidências Omitidas pelo TROUT | VAST MC2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../lib/theme_profissional.css">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidências Omitidas pelo TROUT | VAST MC2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../lib/theme_profissional.css">
+    
   <meta charset="UTF-8">
   <style>
     #vis.vega-embed {
@@ -16,12 +30,24 @@
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@6"></script>
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@6.1.0"></script>
   <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+
+
 </head>
 <body>
-  <div id="vis"></div>
+    <header class="viz-header">
+        <h1>Evidências Omitidas pelo TROUT</h1>
+        <p class="subtitle">Interações presentes no dataset completo e ausentes no TROUT</p>
+        <div class="breadcrumb"><span style="font-size:0.75rem;background:#e2e8f0;padding:4px 8px;border-radius:4px;color:#64748b;">Questão 6</span> <a href="../INDEX.html">← Voltar ao índice</a></div>
+    </header>
+    <main class="viz-content"><header class="viz-header">
+        <h1>Evidências Omitidas pelo TROUT</h1>
+        <p class="subtitle">Interações presentes no dataset completo e ausentes no TROUT</p>
+        <div class="breadcrumb"><span style="font-size:0.75rem;background:#e2e8f0;padding:4px 8px;border-radius:4px;color:#64748b;">Questão 6</span> <a href="../INDEX.html">← Voltar ao índice</a></div>
+    </header>
+    <main class="viz-content"><div id="vis"></div>
   <script>
     (function(vegaEmbed) {
-      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}}, "data": {"name": "data-f1122c65d8784eaadf5b3deddc18f7d8"}, "mark": {"type": "bar"}, "encoding": {"color": {"value": "#e74c3c"}, "x": {"field": "faltando", "type": "quantitative"}, "y": {"field": "industry", "sort": "-x", "type": "nominal"}}, "height": 280, "title": "Q6: Intera\u00e7\u00f5es em JOURNALIST ausentes em TROUT", "width": 450, "$schema": "https://vega.github.io/schema/vega-lite/v6.1.0.json", "datasets": {"data-f1122c65d8784eaadf5b3deddc18f7d8": [{"industry": "tourism", "FILAH": 100, "JOURNALIST": 166, "TROUT": 46, "faltando": 120}, {"industry": "small vessel", "FILAH": 78, "JOURNALIST": 108, "TROUT": 62, "faltando": 46}, {"industry": "large vessel", "FILAH": 54, "JOURNALIST": 88, "TROUT": 68, "faltando": 20}]}};
+      var spec = {"config": {"view": {"continuousWidth": 400, "continuousHeight": 300, "strokeWidth": 0}, "title": {"font": "DM Sans", "fontSize": 15, "fontWeight": 600}, "axis": {"labelFont": "DM Sans", "titleFont": "DM Sans", "labelFontSize": 11, "domain": true, "domainColor": "#e2e8f0", "grid": true, "gridColor": "#e2e8f0", "gridOpacity": 0.8, "tickSize": 0, "titleFontSize": 12}, "legend": {"labelFont": "DM Sans", "titleFont": "DM Sans"}}, "data": {"name": "data-4afa74a1ba38bfe803a4f91ceb6f2923"}, "mark": {"type": "bar", "cornerRadiusTopLeft": 2, "cornerRadiusTopRight": 2, "size": 28}, "encoding": {"color": {"value": "#f87171"}, "tooltip": [{"field": "industry", "type": "nominal"}, {"field": "faltando", "title": "Omitidas pelo TROUT", "type": "quantitative"}], "x": {"axis": {"domain": true, "domainColor": "#e2e8f0", "grid": true, "gridColor": "#e2e8f0", "gridOpacity": 0.9, "labelFont": "DM Sans", "labelFontSize": 11, "tickSize": 0, "titleFont": "DM Sans", "titleFontSize": 12}, "field": "faltando", "scale": {"domain": [0, 345.0]}, "title": "Intera\u00e7\u00f5es em JOURNALIST ausentes em TROUT", "type": "quantitative"}, "y": {"axis": {"domain": true, "domainColor": "#e2e8f0", "grid": true, "gridColor": "#e2e8f0", "gridOpacity": 0.9, "labelFont": "DM Sans", "labelFontSize": 11, "tickSize": 0, "titleFont": "DM Sans", "titleFontSize": 12}, "field": "industry", "sort": "-x", "title": "Ind\u00fastria", "type": "nominal"}}, "height": 340, "padding": 40, "title": {"text": "Q6: Evid\u00eancias omitidas pelo TROUT", "fontSize": 16, "fontWeight": 600, "subtitle": "Intera\u00e7\u00f5es presentes no dataset completo (JOURNALIST) e ausentes no TROUT.", "subtitleColor": "#64748b", "subtitleFontSize": 12}, "width": 520, "$schema": "https://vega.github.io/schema/vega-lite/v6.1.0.json", "datasets": {"data-4afa74a1ba38bfe803a4f91ceb6f2923": [{"industry": "tourism", "FILAH": 250, "JOURNALIST": 415, "TROUT": 115, "faltando": 300}, {"industry": "small vessel", "FILAH": 195, "JOURNALIST": 270, "TROUT": 155, "faltando": 115}, {"industry": "large vessel", "FILAH": 135, "JOURNALIST": 220, "TROUT": 170, "faltando": 50}]}};
       var embedOpt = {"mode": "vega-lite"};
 
       function showError(el, error){
@@ -37,6 +63,8 @@
         .catch(error => showError(el, error));
     })(vegaEmbed);
 
-  </script>
+  </script></main>
+    <footer class="viz-footer">VAST Challenge 2025 — Mini-Challenge 2 · Rita de Cassia</footer></main>
+    <footer class="viz-footer">VAST Challenge 2025 — Mini-Challenge 2 · Rita de Cassia</footer>
 </body>
 </html>
