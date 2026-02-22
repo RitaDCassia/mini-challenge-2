@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Modelagem do Banco - COOTEFOO</title>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+    <style>
+        body {
+            font-family: 'DM Sans', Arial, sans-serif;
+            background: #fff;
+            padding: 40px;
+            margin: 0;
+        }
+        h1 {
+            color: #1e3a5f;
+            font-size: 1.5rem;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+        .diagram {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Modelagem do Banco de Dados — cootefoo_analysis.db</h1>
+    <div class="diagram">
+        <pre class="mermaid">
+erDiagram
+    datasets ||--o{ nos : "contém"
+    datasets ||--o{ links : "contém"
+    links ||--o{ link_industries : "possui"
+    
+    datasets {
+        int id PK
+        string nome "TROUT, FILAH, JOURNALIST"
+        string descricao
+        int total_nos
+        int total_links
+        string data_criacao
+    }
+    
+    nos {
+        string id PK "dataset_id"
+        string dataset FK
+        string tipo "person, topic, place..."
+        string label
+        string nome
+        float latitude
+        float longitude
+        string zona "tourism, fishing..."
+        string short_topic
+        string long_topic
+    }
+    
+    links {
+        int id PK
+        string dataset FK
+        string source "nó origem"
+        string target "nó destino"
+        string role "participant, travel..."
+        float sentiment "-1 a 1"
+        string reason
+        string industry
+    }
+    
+    link_industries {
+        int link_id FK
+        string industry "tourism, fishing, vessel..."
+    }
+    
+    membros_cootefoo {
+        string nome PK
+        int aparece_trout
+        int aparece_filah
+        int aparece_journalist
+        float sentimento_medio_trout
+        float sentimento_medio_filah
+        float sentimento_medio_journalist
+    }
+        </pre>
+    </div>
+    <script>
+        mermaid.initialize({
+            startOnLoad: true,
+            theme: 'neutral',
+            er: {
+                diagramPadding: 20,
+                layoutDirection: 'TB'
+            }
+        });
+    </script>
+</body>
+</html>
