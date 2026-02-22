@@ -1,0 +1,101 @@
+/* Tema Profissional - VAST Challenge 2025 MC2 */
+/* Paleta: navy, slate, accents refinados */
+
+:root {
+    --color-bg: #f8fafc;
+    --color-surface: #ffffff;
+    --color-primary: #1e3a5f;
+    --color-primary-light: #2c5282;
+    --color-accent: #0d9488;
+    --color-text: #1e293b;
+    --color-text-muted: #64748b;
+    --color-border: #e2e8f0;
+    --color-trout: #dc2626;
+    --color-filah: #0891b2;
+    --color-journalist: #059669;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1);
+    --radius: 8px;
+    --font-sans: 'DM Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--color-text);
+    background: var(--color-bg);
+}
+
+.viz-header {
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    padding: 20px 32px;
+    box-shadow: var(--shadow-sm);
+}
+
+.viz-header h1 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+.viz-header .subtitle {
+    margin: 4px 0 0 0;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+}
+
+.viz-header .breadcrumb {
+    margin-top: 12px;
+    font-size: 0.8125rem;
+}
+
+.viz-header .breadcrumb a {
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+.viz-header .breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.viz-content {
+    padding: 24px 32px 32px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.viz-footer {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    padding: 16px 32px;
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    text-align: center;
+}
+
+.viz-footer a {
+    color: var(--color-accent);
+    text-decoration: none;
+}
+
+/* Wrapper para gráficos Vega/Altair */
+#vis.vega-embed { width: 100%; display: flex; }
+#vis.vega-embed details,
+#vis.vega-embed details summary { position: relative; }
+
+/* Network graph container */
+.viz-network-container {
+    background: var(--color-surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+}

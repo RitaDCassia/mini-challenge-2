@@ -3,258 +3,200 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VAST Challenge 2025 MC2 - Rita de Cassia</title>
+    <title>VAST Challenge 2025 — Mini-Challenge 2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="lib/theme_profissional.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            padding: 40px 20px;
-            min-height: 100vh;
-        }
-        .container {
-            max-width: 1200px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-            padding: 50px;
-        }
-        h1 {
-            color: #2c3e50;
-            border-bottom: 5px solid #3498db;
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-            font-size: 2.5em;
+        body { background: #f8fafc; }
+        .hero {
+            background: #1e3a5f;
+            color: white;
+            padding: 48px 32px 40px;
             text-align: center;
         }
-        h2 {
-            color: #34495e;
-            margin: 40px 0 20px 0;
-            padding-left: 20px;
-            border-left: 6px solid #3498db;
+        .hero h1 { font-size: 1.75rem; font-weight: 600; margin: 0; letter-spacing: -0.02em; }
+        .hero .sub { font-size: 1rem; opacity: 0.9; margin-top: 8px; }
+        .hero .meta { font-size: 0.875rem; opacity: 0.75; margin-top: 16px; }
+        .main { max-width: 900px; margin: 0 auto; padding: 40px 24px 60px; }
+        .intro {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 40px;
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.7;
+        }
+        .section-title {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #64748b;
+            margin: 32px 0 16px;
         }
         .card {
-            background: #f8f9fa;
-            padding: 30px;
-            border-radius: 15px;
-            margin: 20px 0;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px 24px;
+            margin-bottom: 12px;
+            transition: box-shadow 0.2s, border-color 0.2s;
         }
         .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: #cbd5e1;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
         }
-        .card h3 {
-            color: #3498db;
-            margin-bottom: 15px;
-            font-size: 1.5em;
-        }
+        .card h3 { font-size: 1rem; font-weight: 600; color: #1e3a5f; margin: 0 0 6px; }
+        .card p { font-size: 0.875rem; color: #64748b; margin: 0 0 14px; line-height: 1.5; }
+        .card .links { display: flex; flex-wrap: wrap; gap: 8px; }
         .btn {
             display: inline-block;
-            padding: 12px 30px;
-            background: #3498db;
-            color: white;
+            padding: 8px 16px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            color: #0d9488;
+            background: #f0fdfa;
+            border: 1px solid #99f6e4;
+            border-radius: 6px;
             text-decoration: none;
+            transition: background 0.2s, color 0.2s;
+        }
+        .btn:hover { background: #0d9488; color: white; border-color: #0d9488; }
+        .btn-primary { background: #1e3a5f; color: white; border-color: #1e3a5f; }
+        .btn-primary:hover { background: #2c5282; border-color: #2c5282; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+        .membro { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 12px; text-align: center; }
+        .membro strong { font-size: 0.9rem; color: #1e293b; }
+        .membro small { display: block; font-size: 0.7rem; color: #94a3b8; margin-top: 2px; }
+        .conclusao {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
             border-radius: 8px;
-            margin: 10px 10px 10px 0;
-            font-weight: bold;
-            transition: all 0.3s;
+            padding: 24px;
+            margin-top: 40px;
         }
-        .btn:hover {
-            background: #2980b9;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
-        }
-        .badge {
-            display: inline-block;
-            padding: 6px 15px;
-            border-radius: 20px;
-            font-size: 0.85em;
-            font-weight: bold;
-            margin: 5px 5px 5px 0;
-        }
-        .badge-network { background: #e74c3c; color: white; }
-        .badge-heatmap { background: #f39c12; color: white; }
-        .badge-scatter { background: #27ae60; color: white; }
-        .badge-map { background: #9b59b6; color: white; }
-        .destaque {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 30px;
-            border-radius: 15px;
-            margin: 30px 0;
+        .conclusao h3 { font-size: 1rem; color: #166534; margin: 0 0 10px; }
+        .conclusao p { font-size: 0.9rem; color: #15803d; line-height: 1.6; margin: 0; }
+        .footer {
             text-align: center;
-        }
-        .membros {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px;
-            margin: 20px 0;
-        }
-        .membro-card {
-            background: white;
-            padding: 15px;
-            border-radius: 10px;
-            border-left: 5px solid #3498db;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 32px 24px;
+            font-size: 0.8125rem;
+            color: #94a3b8;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>🎯 VAST Challenge 2025 - Mini-Challenge 2</h1>
-        <h2 style="text-align: center; color: #7f8c8d; margin-top: -20px;">Análise de Viés na COOTEFOO</h2>
-        
-        <div class="destaque">
-            <h2 style="color: white; margin: 0;">✅ Projeto Completo</h2>
-            <p style="margin-top: 10px; font-size: 1.1em;">
-                Análise de 6 membros da COOTEFOO usando knowledge graphs
+    <header class="hero">
+        <h1>VAST Challenge 2025 — Mini-Challenge 2</h1>
+        <p class="sub">Análise de Viés na COOTEFOO</p>
+        <p class="meta">Knowledge Graphs · TROUT · FILAH · Dataset Completo · Rita de Cassia</p>
+    </header>
+
+    <main class="main">
+        <div class="intro">
+            Análise visual dos datasets fornecidos por TROUT (pró-turismo) e FILAH (pró-pesca), comparados ao conjunto completo (journalist).
+            Objetivo: verificar se há evidência de viés nas acusações e como a COOTEFOO se posiciona em relação a turismo e pesca.
+        </div>
+
+        <p class="section-title">Membros da COOTEFOO</p>
+        <div class="grid-2">
+            <div class="membro"><strong>Seal</strong><small>Committee Chair</small></div>
+            <div class="membro"><strong>Ed Helpsford</strong><small>Vice Chair</small></div>
+            <div class="membro"><strong>Teddy Goldstein</strong><small>Treasurer</small></div>
+            <div class="membro"><strong>Simone Kat</strong><small>Member</small></div>
+            <div class="membro"><strong>Tante Titan</strong><small>Member</small></div>
+            <div class="membro"><strong>Carol Limpet</strong><small>Member</small></div>
+        </div>
+
+        <p class="section-title">Questão 1 — Viés nos datasets</p>
+        <div class="card">
+            <h3>Painel: evidência de viés TROUT e FILAH</h3>
+            <p>Cobertura, distribuição por indústria, sentimento médio e % positivas — evidência direta de viés amostral.</p>
+            <div class="links">
+                <a href="visualizacoes_finais/q1_painel_vies_datasets.html" class="btn btn-primary">Ver painel</a>
+            </div>
+        </div>
+
+        <p class="section-title">Questão 2 — COOTEFOO como um todo</p>
+        <div class="card">
+            <h3>Heatmap — Membros × Tópicos</h3>
+            <p>Sentimento médio de cada membro em cada tópico no dataset completo.</p>
+            <div class="links">
+                <a href="visualizacoes_finais/q2_heatmap_atividades.html" class="btn btn-primary">Ver heatmap</a>
+            </div>
+        </div>
+
+        <p class="section-title">Questão 3 — Acusações TROUT</p>
+        <div class="card">
+            <h3>Comparativo — Acusações fortalecidas ou enfraquecidas?</h3>
+            <p>Cobertura e sentimento: TROUT e FILAH vs dataset completo.</p>
+            <div class="links">
+                <a href="visualizacoes_finais/q3_scatter_plot_comparativo.html" class="btn btn-primary">Ver gráfico</a>
+            </div>
+        </div>
+
+        <p class="section-title">Questão 4 — Análise por pessoa</p>
+        <div class="card">
+            <h3>Interface interativa — Escolher membro</h3>
+            <p>Compare como TROUT, FILAH e o dataset completo retratam cada membro.</p>
+            <div class="links">
+                <a href="visualizacoes_finais/q4_interface_selecao_pessoa.html" class="btn btn-primary">Abrir interface</a>
+            </div>
+        </div>
+
+        <p class="section-title">Questões 5 e 6</p>
+        <div class="card">
+            <h3>Estudo de caso — Teddy Goldstein (acusado por TROUT)</h3>
+            <p>Como mudou o entendimento com o dataset completo? Quais evidências o TROUT omitiu?</p>
+            <div class="links">
+                <a href="visualizacoes_finais/q5_estudo_caso_teddy.html" class="btn">Estudo de caso</a>
+                <a href="visualizacoes_finais/q6_evidencias_faltantes_trout.html" class="btn">Evidências faltantes</a>
+            </div>
+        </div>
+
+        <p class="section-title">Questões 7 e 8 — Viés FILAH</p>
+        <div class="card">
+            <h3>Impacto e ilustração do viés do FILAH</h3>
+            <p>Quem é mais afetado pela amostragem parcial? Ilustração do viés no contexto do dataset completo.</p>
+            <div class="links">
+                <a href="visualizacoes_finais/q7_impacto_vies_filah.html" class="btn">Impacto</a>
+                <a href="visualizacoes_finais/q8_ilustracao_vies_filah.html" class="btn">Ilustração</a>
+            </div>
+        </div>
+
+        <p class="section-title">Recursos adicionais</p>
+        <div class="card">
+            <h3>Relações integradas — Pessoa, viagem, lugar, reunião</h3>
+            <p>Conexões completas no knowledge graph com mapa e reuniões.</p>
+            <div class="links">
+                <a href="visualizacoes_finais/conexao_pessoa_viagem_reuniao.html" class="btn">Abrir</a>
+            </div>
+        </div>
+        <div class="card">
+            <h3>Análise geográfica — Mapas de Oceanus</h3>
+            <p>Lugares visitados, heatmap de viagens e análise de viés espacial.</p>
+            <div class="links">
+                <a href="visualizacoes_geograficas/mapa_lugares_visitados.html" class="btn">Mapa</a>
+                <a href="visualizacoes_geograficas/heatmap_viagens.html" class="btn">Heatmap</a>
+                <a href="visualizacoes_geograficas/analise_vies_geografico.html" class="btn">Análise textual</a>
+            </div>
+        </div>
+
+        <div class="conclusao">
+            <h3>Conclusão principal</h3>
+            <p>
+                TROUT e FILAH apresentam viés amostral; as acusações são enfraquecidas pelo dataset completo.
+                A COOTEFOO demonstra equilíbrio entre turismo e pesca, sem viés sistêmico evidente.
             </p>
         </div>
-        
-        <!-- MEMBROS -->
-        <h2>👥 OS 6 MEMBROS DA COOTEFOO</h2>
-        <div class="membros">
-            <div class="membro-card">
-                <strong>Seal</strong><br>
-                <small>Committee Chair</small>
-            </div>
-            <div class="membro-card">
-                <strong>Ed Helpsford</strong><br>
-                <small>Vice Chair</small>
-            </div>
-            <div class="membro-card">
-                <strong>Teddy Goldstein</strong><br>
-                <small>Treasurer</small>
-            </div>
-            <div class="membro-card">
-                <strong>Simone Kat</strong><br>
-                <small>Member</small>
-            </div>
-            <div class="membro-card">
-                <strong>Tante Titan</strong><br>
-                <small>Member</small>
-            </div>
-            <div class="membro-card">
-                <strong>Carol Limpet</strong><br>
-                <small>Member</small>
-            </div>
-        </div>
-        
-        <!-- VISUALIZAÇÕES PRINCIPAIS -->
-        <h2>🔗 Questão 1: Network Graphs (Compare os 3 Datasets!)</h2>
-        <div class="card">
-            <h3>Knowledge Graph - Conexões entre Membros e Tópicos</h3>
-            <p>Visualização de rede mostrando como cada dataset representa as conexões.
-            Compare visualmente para ver o viés amostral!</p>
-            <span class="badge badge-network">Network Graph</span>
-            <span class="badge">Interativo</span>
-            <br><br>
-            <a href="visualizacoes_finais/network_graph_trout.html" class="btn">TROUT (15 nós)</a>
-            <a href="visualizacoes_finais/network_graph_filah.html" class="btn">FILAH (18 nós)</a>
-            <a href="visualizacoes_finais/network_graph_journalist.html" class="btn">JOURNALIST (37 nós) ⭐</a>
-        </div>
-        
-        <h2>🔥 Questão 2: Heatmap - Como Membros se Posicionam</h2>
-        <div class="card">
-            <h3>Matriz de Sentimentos: Membros × Tópicos</h3>
-            <p>Heatmap mostrando como cada um dos 6 membros se posiciona em cada tópico.
-            Cores revelam preferências individuais.</p>
-            <span class="badge badge-heatmap">Heatmap</span>
-            <span class="badge">Interativo</span>
-            <br><br>
-            <a href="visualizacoes_finais/q2_heatmap_atividades.html" class="btn">Ver Heatmap</a>
-        </div>
-        
-        <h2>📈 Questão 3: Acusações Fortalecidas ou Enfraquecidas?</h2>
-        <div class="card">
-            <h3>TROUT e FILAH vs Dataset Completo</h3>
-            <p>Sentimento médio, cobertura e % de interações positivas. Evidência: acusações ENFRAQUECIDAS pelo contexto do dataset completo.</p>
-            <span class="badge badge-scatter">Scatter Plot</span>
-            <span class="badge">Interativo</span>
-            <br><br>
-            <a href="visualizacoes_finais/q3_scatter_plot_comparativo.html" class="btn">Ver Scatter Plot</a>
-        </div>
-        
-        <h2>👤 Questão 4: Interface - Escolher Pessoa e Ver Diferenças</h2>
-        <div class="card">
-            <h3>Contraste na história que cada dataset conta</h3>
-            <p>Dropdown para selecionar um membro e ver como TROUT, FILAH e JOURNALIST retratam seu comportamento de forma diferente.</p>
-            <a href="visualizacoes_finais/q4_interface_selecao_pessoa.html" class="btn">Interface Interativa</a>
-        </div>
-        
-        <h2>📌 Questão 5: Estudo de Caso - Teddy Goldstein</h2>
-        <div class="card">
-            <h3>Membro acusado por TROUT: como mudou o entendimento com dataset completo?</h3>
-            <p>Visualização mostrando TROUT vs JOURNALIST na representação de Teddy Goldstein.</p>
-            <a href="visualizacoes_finais/q5_estudo_caso_teddy.html" class="btn">Ver Estudo de Caso</a>
-        </div>
-        
-        <h2>🔍 Questão 6: Evidências Faltantes no TROUT</h2>
-        <div class="card">
-            <h3>Peças de evidência que TROUT omitiu e influenciaram o julgamento</h3>
-            <p>Por indústria: interações presentes no JOURNALIST mas ausentes no TROUT.</p>
-            <a href="visualizacoes_finais/q6_evidencias_faltantes_trout.html" class="btn">Ver Evidências</a>
-        </div>
-        
-        <h2>📊 Questão 7: Impacto do Viés FILAH</h2>
-        <div class="card">
-            <h3>Quem é mais impactado pelo viés amostral do FILAH?</h3>
-            <p>Ranking de membros por diferença de sentimento (FILAH vs JOURNALIST).</p>
-            <a href="visualizacoes_finais/q7_impacto_vies_filah.html" class="btn">Ver Ranking</a>
-        </div>
-        
-        <h2>📉 Questão 8: Ilustração do Viés FILAH</h2>
-        <div class="card">
-            <h3>Viés do FILAH no contexto do dataset completo</h3>
-            <p>Cobertura e sentimento médio: FILAH vs JOURNALIST.</p>
-            <a href="visualizacoes_finais/q8_ilustracao_vies_filah.html" class="btn">Ver Ilustração</a>
-        </div>
-        
-        <h2>🔗 Relações Integradas: Pessoa ↔ Viagem ↔ Lugar ↔ Reunião</h2>
-        <div class="card">
-            <h3>Conexão Completa das Estruturas do Knowledge Graph</h3>
-            <p>Selecione uma pessoa para ver: suas viagens (trip_X), detalhes de cada viagem (lugares com time, lat/lon, zone, zone_detail), 
-            localizações no mapa e participação em reuniões (papel, sentimento, indústria, reason, source).</p>
-            <span class="badge badge-map">Integrado</span>
-            <span class="badge">Mapa + Reuniões</span>
-            <br><br>
-            <a href="visualizacoes_finais/conexao_pessoa_viagem_reuniao.html" class="btn">Abrir Visualização</a>
-        </div>
-        
-        <h2>🗺️ Análise Geográfica (Bônus)</h2>
-        <div class="card">
-            <h3>Mapas Interativos de Oceanus</h3>
-            <p>Visualização espacial dos lugares visitados pelos membros. 248 lugares plotados com filtros por dataset.</p>
-            <span class="badge badge-map">Mapas</span>
-            <span class="badge">Filtros</span>
-            <br><br>
-            <a href="visualizacoes_geograficas/mapa_lugares_visitados.html" class="btn">Mapa Principal</a>
-            <a href="visualizacoes_geograficas/heatmap_viagens.html" class="btn">Heatmap Viagens</a>
-            <a href="visualizacoes_geograficas/analise_vies_geografico.html" class="btn">Análise Textual</a>
-        </div>
-        
-        <!-- CONCLUSÃO -->
-        <div style="margin-top: 50px; padding: 30px; background: #e8f5e9; border-radius: 15px; border-left: 6px solid #4caf50;">
-            <h2 style="color: #2e7d32; border: none; margin: 0 0 15px 0; padding: 0;">🎯 Conclusão Principal</h2>
-            <p style="font-size: 1.2em; line-height: 1.8;">
-                Ambos os grupos (TROUT e FILAH) <strong>manipularam dados</strong> através de viés amostral (cherry-picking).
-                A COOTEFOO é um comitê <strong>balanceado</strong> (6 membros) sem viés sistêmico contra turismo ou pesca.
-            </p>
-        </div>
-        
-        <!-- FOOTER -->
-        <div style="margin-top: 50px; text-align: center; padding: 30px; background: #f5f5f5; border-radius: 15px;">
-            <p><strong>Autor:</strong> Rita de Cassia</p>
-            <p><strong>Data:</strong> 18 de fevereiro de 2026</p>
-            <p><strong>Projeto:</strong> Mestrado em Visualização de Informação</p>
-            <p style="margin-top: 20px; color: #7f8c8d;">
-                VAST Challenge 2025 - Mini-Challenge 2<br>
-                Commission on Overseeing the Economic Future of Oceanus (COOTEFOO)
-            </p>
-        </div>
-    </div>
+    </main>
+
+    <footer class="footer">
+        VAST Challenge 2025 · Mini-Challenge 2 · Commission on Overseeing the Economic Future of Oceanus (COOTEFOO)<br>
+        Rita de Cassia · Mestrado em Visualização de Informação · 2026
+    </footer>
 </body>
 </html>
